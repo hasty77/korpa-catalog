@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>KORPA FACTORY | کەتەلۆگی شاهانەی کاریکۆت و قوماش</title>
+
+    <!-- ڕێکخستنی ئەپ بۆ ئایفۆن و ئەندرۆید -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Korpa Store">
+    <meta name="theme-color" content="#0f241d">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --emerald: #0f241d;
+            --emerald-light: #1a3b30;
+            --gold: #c9a24b;
+            --gold-light: #e5ca85;
+            --gold-pale: #fbf7ed;
+            --cream: #faf8f5;
+            --card: #ffffff;
+            --text: #1c1e1d;
+            --muted: #646b68;
+            --border: #e6dfd3;
+            --turkish: #14532d;
+            --turkish-bg: #dcfce7;
+            --chinese: #9a3412;
+            --chinese-bg: #ffedd5;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Noto Kufi Arabic', Tahoma, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--text);
+            padding-bottom: 100px;
+        }
+
+        /* سەردێڕی شاهانە */
+        .hero {
+            background: linear-gradient(145deg, var(--emerald) 0%, #163329 65%, #1d4034 100%);
+            color: #fff;
+            padding: 20px 16px 28px;
+            border-bottom: 3px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-bar {
+            max-width: 1200px;
+            margin: 0 auto 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lang-switch {
+            display: flex;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(201,162,75,0.45);
+            border-radius: 999px;
+            padding: 3px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .lang-btn.active {
+            background: var(--gold);
+            color: var(--emerald);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(201,162,75,0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-light);
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .social-btn:hover {
+            background: var(--gold);
+            color: var(--emerald);
+        }
+
+        .social-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .brand-center {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .brand-tag {
+            display: inline-block;
+            color: var(--gold-light);
+            border: 1px solid rgba(201,162,75,0.5);
+            background: rgba(201,162,75,0.12);
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .brand-center h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .brand-center h1 span {
+            color: var(--gold);
+        }
+
+        .brand-center p {
+            margin: 0 auto 16px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.7;
+        }
+
+        .phones {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .phone-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(201,162,75,0.45);
+            color: #fff;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            direction: ltr;
+        }
+
+        /* گەڕان و فلتەری جۆری قوماش */
+        .controls {
+            max-width: 1200px;
+            margin: -18px auto 20px;
+            padding: 0 16px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .control-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: 0 10px 25px rgba(15,36,29,0.08);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            font-size: 14px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: var(--cream);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active {
+            background: var(--emerald);
+            color: var(--gold-light);
+            border-color: var(--emerald);
+        }
+
+        /* تۆڕی مۆدێلەکان */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(15,36,29,0.05);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+
+        .card-top {
+            background: linear-gradient(90deg, var(--gold-pale), #fff);
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .model-num {
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--emerald);
+        }
+
+        .fabric-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .fabric-turkish {
+            background: var(--turkish-bg);
+            color: var(--turkish);
+        }
+
+        .fabric-chinese {
+            background: var(--chinese-bg);
+            color: var(--chinese);
+        }
+
+        .images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding: 12px;
+        }
+
+        .images.single {
+            grid-template-columns: 1fr;
+        }
+
+        .img-box {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            aspect-ratio: 3/4;
+            background: #f3f1ed;
+            user-select: none;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        /* لۆگۆی پارێزگاری لەسەر وێنەکان */
+        .watermark {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(15, 36, 29, 0.72);
+            color: var(--gold-light);
+            border: 1px solid rgba(201, 162, 75, 0.55);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            pointer-events: none;
+            direction: ltr;
+        }
+
+        .badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(15, 36, 29, 0.78);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        .card-body {
+            padding: 4px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* دوگمەی سەبەتە */
+        .cart-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .add-btn {
+            width: 100%;
+            border: 1px solid var(--gold);
+            background: var(--emerald);
+            color: var(--gold-light);
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .add-btn:active {
+            transform: scale(0.98);
+        }
+
+        .qty-box {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--gold-pale);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 4px;
+        }
+
+        .qty-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 9px;
+            background: var(--emerald);
+            color: var(--gold-light);
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .qty-val {
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--emerald);
+        }
+
+        /* دوگمەی سەرئاوکەوتووی سەبەتە */
+        .floating-cart {
+            position: fixed;
+            bottom: 18px;
+            left: 16px;
+            right: 16px;
+            max-width: 520px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--emerald), #1a3d31);
+            color: #fff;
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            padding: 13px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+            cursor: pointer;
+            z-index: 900;
+        }
+
+        .cart-count-badge {
+            background: var(--gold);
+            color: var(--emerald);
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+        }
+
+        /* پەنجەرەی سەبەتە و وەسڵ */
+        .drawer-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 1000;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .drawer {
+            background: #fff;
+            width: 100%;
+            max-width: 560px;
+            max-height: 88vh;
+            border-radius: 24px 24px 0 0;
+            padding: 20px 16px 28px;
+            overflow-y: auto;
+            border-top: 3px solid var(--gold);
+        }
+
+        .drawer-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 14px;
+        }
+
+        .drawer-head h3 {
+            margin: 0;
+            color: var(--emerald);
+            font-size: 17px;
+        }
+
+        .close-btn {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item img {
+            width: 54px;
+            height: 68px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .cart-item-info {
+            flex: 1;
+            font-size: 12px;
+        }
+
+        .cart-item-info strong {
+            display: block;
+            color: var(--emerald);
+            font-size: 13px;
+        }
+
+        .customer-form {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .customer-form input {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            background: var(--cream);
+        }
+
+        .wa-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .wa-btn {
+            border: none;
+            border-radius: 14px;
+            padding: 13px 10px;
+            background: #15803d;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .wa-btn.alt {
+            background: var(--emerald);
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+        }
+
+        /* گەورەکردنی وێنە */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1200;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-inner {
+            position: relative;
+            max-width: 100%;
+            max-height: 90vh;
+        }
+
+        .modal-inner img {
+            max-width: 100%;
+            max-height: 86vh;
+            border-radius: 14px;
+            display: block;
+        }
+
+        .modal-watermark {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            background: rgba(15, 36, 29, 0.8);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            direction: ltr;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="top-bar">
+        <div class="lang-switch">
+            <button class="lang-btn active" id="btnCkb" onclick="setLang('ckb')">کوردی</button>
+            <button class="lang-btn" id="btnAr" onclick="setLang('ar')">العربية</button>
+        </div>
+
+        <div class="social-links">
+            <a class="social-btn" href="https://www.instagram.com/korpa_factory?avpt=dzVpaWdoMTdnd2E4" target="_blank" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+            </a>
+            <a class="social-btn" href="https://www.tiktok.com/@korpastore?_r=1&_t=ZS-9C2MxiK4YXk" target="_blank" aria-label="TikTok">
+                <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></svg>
+            </a>
+            <a class="social-btn" href="https://t.me/korpababy" target="_blank" aria-label="Telegram">
+                <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+        </div>
+    </div>
+
+    <div class="brand-center">
+        <span class="brand-tag">KORPA FACTORY • LUXURY BABY COLLECTION</span>
+        <h1 id="heroTitle">کەتەلۆگی شاهانەی <span>کۆرپە</span></h1>
+        <p id="heroSub">هەڵبژاردەیەکی تایبەت لە کاریکۆت و قوماشی تورکی و صینی بە بەرزترین کواڵیتی</p>
+
+        <div class="phones">
+            <a class="phone-pill" href="tel:07738313086">📞 0773 831 3086</a>
+            <a class="phone-pill" href="tel:07725181975">📞 0772 518 1975</a>
+        </div>
+    </div>
+</header>
+
+<section class="controls">
+    <div class="control-box">
+        <input type="text" class="search-input" id="searchInput" placeholder="گەڕان بەپێی ژمارەی مۆدێل یان ناو (بۆ نموونە: 5 یان ورچ یان تۆڕدار)...">
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)" id="fAll">هەموو مۆدێلەکان (35)</button>
+            <button class="filter-btn" data-filter="turkish" onclick="setFilter('turkish', this)" id="fTurkish">قوماشی تورکی</button>
+            <button class="filter-btn" data-filter="chinese" onclick="setFilter('chinese', this)" id="fChinese">قوماشی صینی</button>
+        </div>
+    </div>
+</section>
+
+<main class="grid" id="catalog"></main>
+
+<!-- دوگمەی سەرئاوکەوتووی سەبەتە -->
+<div class="floating-cart" id="floatingCart" onclick="openCart()" style="display:none;">
+    <span id="floatingCartLabel">سەبەتەی داواکاری و وەسڵ</span>
+    <span class="cart-count-badge" id="cartTotalCount">0</span>
+</div>
+
+<!-- پەنجەرەی سەبەتە و وەسڵی واتسئاپ -->
+<div class="drawer-overlay" id="cartDrawer" onclick="if(event.target===this) closeCart()">
+    <div class="drawer">
+        <div class="drawer-head">
+            <h3 id="drawerTitle">وەسڵی داواکارییەکەت</h3>
+            <button class="close-btn" onclick="closeCart()">✕</button>
+        </div>
+        <div id="cartItemsList"></div>
+
+        <div class="customer-form">
+            <input type="text" id="custName" placeholder="ناوی بەڕێزتان (ئارەزوومەندانە)">
+            <input type="text" id="custAddress" placeholder="شار و ناونیشانی گەیاندن">
+        </div>
+
+        <div class="wa-buttons">
+            <button class="wa-btn" onclick="sendWhatsApp('9647738313086')">
+                <span id="waSend1">ناردنی وەسڵ بۆ واتسئاپ ١</span><br>0773 831 3086
+            </button>
+            <button class="wa-btn alt" onclick="sendWhatsApp('9647725181975')">
+                <span id="waSend2">ناردنی وەسڵ بۆ واتسئاپ ٢</span><br>0772 518 1975
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- پەنجەرەی گەورەکردنی وێنە -->
+<div class="modal" id="imgModal" onclick="this.style.display='none'">
+    <div class="modal-inner">
+        <img id="modalImg" src="" alt="">
+        <span class="modal-watermark">korpastore</span>
+    </div>
+</div>
+
+<script>
+    // فایلە ئەسڵییەکانی ناو فۆڵدەرەکەت (قوماشی 1737 تا 1742 صینین و ئەوانی تر تورکین)
+    const items = [
+        { id: 1, titleCkb: "هەور و ئەستێرەی شین و زەرد", titleAr: "غيم ونجوم أزرق وأصفر", carrycot: "IMG_5601.jpg", fabric: "IMG_1738.jpg", fabricType: "chinese" },
+        { id: 2, titleCkb: "ورچەکان لەسەر هەور", titleAr: "دببة على الغيوم", carrycot: "IMG_5602.jpg", fabric: "IMG_1742.jpg", fabricType: "chinese" },
+        { id: 3, titleCkb: "کەروێشک و گوڵی پەمەیی", titleAr: "أرنب وزهور وردية", carrycot: "IMG_5607.jpg", fabric: "IMG_1741.jpg", fabricType: "chinese" },
+        { id: 4, titleCkb: "مانگ و نووسینی (Love you to the moon)", titleAr: "قمر وعبارة (Love you to the moon)", carrycot: "IMG_5604.jpg", fabric: "IMG_1737.jpg", fabricType: "chinese" },
+        { id: 5, titleCkb: "ورچی شین و (Good night)", titleAr: "دب أزرق و (Good night)", carrycot: "IMG_5605.jpg", fabric: "IMG_1740.jpg", fabricType: "chinese" },
+        { id: 6, titleCkb: "هەور و مانگی پەمەیی و زەرد", titleAr: "غيم وقمر وردي وأصفر", carrycot: "IMG_5608.jpg", fabric: "IMG_1739.jpg", fabricType: "chinese" },
+        { id: 7, titleCkb: "سەیارەکان (beep / vroom)", titleAr: "سيارات (beep / vroom)", carrycot: "IMG_5606.jpg", fabric: "IMG_1999.jpg", fabricType: "turkish" },
+        { id: 8, titleCkb: "تۆڕدار - بەلەم و لەنگەر", titleAr: "مع ناموسية - قارب ومرساة", carrycot: "IMG_5611.jpg", fabric: "IMG_2005.jpg", fabricType: "turkish" },
+        { id: 9, titleCkb: "تۆڕدار - ورچی شین و ئەستێرەی زەرد", titleAr: "مع ناموسية - دب أزرق ونجمة صفراء", carrycot: "IMG_5612.jpg", fabric: "IMG_2003.jpg", fabricType: "turkish" },
+        { id: 10, titleCkb: "تۆڕدار - ئیمۆجی زەرد", titleAr: "مع ناموسية - إيموجي أصفر", carrycot: "IMG_5613.jpg", fabric: "", fabricType: "turkish" },
+        { id: 11, titleCkb: "تۆڕدار - پەلکەزێڕینە و زەڕافە", titleAr: "مع ناموسية - قوس قزح وزرافة", carrycot: "IMG_5614.jpg", fabric: "IMG_2002.jpg", fabricType: "turkish" },
+        { id: 12, titleCkb: "تۆڕدار - دڵی شین", titleAr: "مع ناموسية - قلوب زرقاء", carrycot: "IMG_5619.jpg", fabric: "IMG_2004.jpg", fabricType: "turkish" },
+        { id: 13, titleCkb: "تۆڕدار - پەمەیی و تاج", titleAr: "مع ناموسية - وردي وتاج", carrycot: "IMG_5616.jpg", fabric: "IMG_2006.jpg", fabricType: "turkish" },
+        { id: 14, titleCkb: "شەمەندەفەر و فڕۆکە (شین و قاوەیی)", titleAr: "قطار وطائرة (أزرق وبني)", carrycot: "IMG_5623.jpg", fabric: "IMG_2009.jpg", fabricType: "turkish" },
+        { id: 15, titleCkb: "زەردی کاڵ و ئەستێرەی سپی", titleAr: "أصفر فاتح ونجوم بيضاء", carrycot: "IMG_5620.jpg", fabric: "IMG_2011.jpg", fabricType: "turkish" },
+        { id: 16, titleCkb: "شینی کاوبۆیی و ئەستێرەی سپی", titleAr: "أزرق جينز ونجوم بيضاء", carrycot: "IMG_5621.jpg", fabric: "IMG_2012.jpg", fabricType: "turkish" },
+        { id: 17, titleCkb: "ئەستێرەی زەرد و مۆر", titleAr: "نجوم صفراء وبنفسجية", carrycot: "IMG_5622.jpg", fabric: "IMG_2014.jpg", fabricType: "turkish" },
+        { id: 18, titleCkb: "پاندا و مانگ", titleAr: "باندا وقمر", carrycot: "IMG_5625.jpg", fabric: "IMG_2015.jpg", fabricType: "turkish" },
+        { id: 19, titleCkb: "خانووی سەر درەخت", titleAr: "بيت الشجرة", carrycot: "IMG_5624.jpg", fabric: "IMG_2016.jpg", fabricType: "turkish" },
+        { id: 20, titleCkb: "زیکزاک - شین و ڕەساسی", titleAr: "زجزاج - أزرق ورمادي", carrycot: "IMG_5627.jpg", fabric: "IMG_2017.jpg", fabricType: "turkish" },
+        { id: 21, titleCkb: "هەسارە و ئەستێرەی شین و زەرد", titleAr: "كواكب ونجوم زرقاء وصفراء", carrycot: "IMG_5626.jpg", fabric: "IMG_2018.jpg", fabricType: "turkish" },
+        { id: 22, titleCkb: "شەمەندەفەر و فڕۆکە (زەرد و ڕەساسی)", titleAr: "قطار وطائرة (أصفر ورمادي)", carrycot: "IMG_5629.jpg", fabric: "IMG_2020.jpg", fabricType: "turkish" },
+        { id: 23, titleCkb: "ئەستێرەی گەورەی ڕەساسی", titleAr: "نجوم كبيرة رمادية", carrycot: "IMG_5630.jpg", fabric: "IMG_2022.jpg", fabricType: "turkish" },
+        { id: 24, titleCkb: "زیکزاک - پەمەیی و ڕەساسی", titleAr: "زجزاج - وردي ورمادي", carrycot: "IMG_5631.jpg", fabric: "IMG_2024.jpg", fabricType: "turkish" },
+        { id: 25, titleCkb: "پەمەیی و ئەستێرەی سپی", titleAr: "وردي ونجوم بيضاء", carrycot: "IMG_5635.jpg", fabric: "IMG_2025.jpg", fabricType: "turkish" },
+        { id: 26, titleCkb: "مانگ و ئەستێرەی زەرد و ڕەش", titleAr: "قمر ونجوم صفراء وسوداء", carrycot: "IMG_5632.jpg", fabric: "IMG_2021.jpg", fabricType: "turkish" },
+        { id: 27, titleCkb: "زیکزاک - زەرد و ڕەساسی", titleAr: "زجزاج - أصفر ورمادي", carrycot: "IMG_5633.jpg", fabric: "IMG_2028.jpg", fabricType: "turkish" },
+        { id: 28, titleCkb: "شینی کاڵ و خاڵی سپی", titleAr: "أزرق فاتح ونقاط بيضاء", carrycot: "IMG_5634.jpg", fabric: "IMG_2030.jpg", fabricType: "turkish" },
+        { id: 29, titleCkb: "پەمەیی خۆڵەمێشی و ئەستێرەی سپی", titleAr: "وردي ترابي ونجوم بيضاء", carrycot: "IMG_5639.jpg", fabric: "IMG_2031.jpg", fabricType: "turkish" },
+        { id: 30, titleCkb: "شینی ڕەساسی و ئەستێرەی سپی", titleAr: "أزرق رمادي ونجوم بيضاء", carrycot: "IMG_5636.jpg", fabric: "IMG_2032.jpg", fabricType: "turkish" },
+        { id: 31, titleCkb: "ئەستێرەی وردی ڕەساسی", titleAr: "نجوم صغيرة رمادية", carrycot: "IMG_5641.jpg", fabric: "IMG_2023.jpg", fabricType: "turkish" },
+        { id: 32, titleCkb: "شین و نەخشی دەریایی سپی", titleAr: "أزرق ونقوش بحرية بيضاء", carrycot: "IMG_5640.jpg", fabric: "IMG_2035.jpg", fabricType: "turkish" },
+        { id: 33, titleCkb: "سەیارەی کۆن و میزەڵدان", titleAr: "سيارات كلاسيكية وبالونات", carrycot: "IMG_5642.jpg", fabric: "IMG_2029.jpg", fabricType: "turkish" },
+        { id: 34, titleCkb: "فیل و ورچ و زەڕافە", titleAr: "فيل ودب وزرافة", carrycot: "IMG_5644 3.jpg", fabric: "IMG_2010.jpg", fabricType: "turkish" },
+        { id: 35, titleCkb: "مانگی زەرد و ئەستێرەی ڕەش", titleAr: "قمر أصفر ونجوم سوداء", carrycot: "IMG_5632.jpg", fabric: "IMG_2026.jpg", fabricType: "turkish" }
+    ];
+
+    let currentLang = 'ckb';
+    let currentFilter = 'all';
+    const cart = {}; // { id: qty }
+
+    const i18n = {
+        ckb: {
+            heroTitle: 'کەتەلۆگی شاهانەی <span>کۆرپە</span>',
+            heroSub: 'هەڵبژاردەیەکی تایبەت لە کاریکۆت و قوماشی تورکی و صینی بە بەرزترین کواڵیتی',
+            searchPlaceholder: 'گەڕان بەپێی ژمارەی مۆدێل یان ناو (بۆ نموونە: 5 یان ورچ یان تۆڕدار)...',
+            fAll: 'هەموو مۆدێلەکان (35)',
+            fTurkish: 'قوماشی تورکی',
+            fChinese: 'قوماشی صینی',
+            modelPrefix: 'مۆدێلی ژمارە',
+            carrycotBadge: 'کاریکۆت',
+            fabricBadge: 'قوماش',
+            turkishLabel: 'قوماشی تورکی',
+            chineseLabel: 'قوماشی صینی',
+            addToCart: '+ زیادکردن بۆ سەبەتە',
+            floatingCartLabel: 'سەبەتەی داواکاری و وەسڵ',
+            drawerTitle: 'وەسڵی داواکارییەکەت',
+            custName: 'ناوی بەڕێزتان (ئارەزوومەندانە)',
+            custAddress: 'شار و ناونیشانی گەیاندن',
+            waSend1: 'ناردنی وەسڵ بۆ واتسئاپ ١',
+            waSend2: 'ناردنی وەسڵ بۆ واتسئاپ ٢',
+            emptyCart: 'سەبەتەکەت بەتاڵە، تکایە مۆدێلێک هەڵبژێرە.',
+            noResult: 'هیچ مۆدێلێک نەدۆزرایەوە.'
+        },
+        ar: {
+            heroTitle: 'كتالوج <span>كوربة</span> الملكي',
+            heroSub: 'تشكيلة فاخرة من سلال الأطفال والأقمشة التركية والصينية بأعلى جودة',
+            searchPlaceholder: 'ابحث برقم الموديل أو الاسم (مثال: 5 أو دب أو ناموسية)...',
+            fAll: 'جميع الموديلات (35)',
+            fTurkish: 'قماش تركي',
+            fChinese: 'قماش صيني',
+            modelPrefix: 'موديل رقم',
+            carrycotBadge: 'سلة الطفل',
+            fabricBadge: 'القماش',
+            turkishLabel: 'قماش تركي',
+            chineseLabel: 'قماش صيني',
+            addToCart: '+ أضف إلى السلة',
+            floatingCartLabel: 'سلة الطلبات والفاتورة',
+            drawerTitle: 'فاتورة طلبك',
+            custName: 'الاسم الكريم (اختياري)',
+            custAddress: 'المدينة وعنوان التوصيل',
+            waSend1: 'إرسال الفاتورة واتساب ١',
+            waSend2: 'إرسال الفاتورة واتساب ٢',
+            emptyCart: 'سلتك فارغة، يرجى اختيار موديل أولاً.',
+            noResult: 'لم يتم العثور على أي موديل.'
+        }
+    };
+
+    function setLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.getElementById('btnCkb').classList.toggle('active', lang === 'ckb');
+        document.getElementById('btnAr').classList.toggle('active', lang === 'ar');
+
+        const t = i18n[lang];
+        document.getElementById('heroTitle').innerHTML = t.heroTitle;
+        document.getElementById('heroSub').textContent = t.heroSub;
+        document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+        document.getElementById('fAll').textContent = t.fAll;
+        document.getElementById('fTurkish').textContent = t.fTurkish;
+        document.getElementById('fChinese').textContent = t.fChinese;
+        document.getElementById('floatingCartLabel').textContent = t.floatingCartLabel;
+        document.getElementById('drawerTitle').textContent = t.drawerTitle;
+        document.getElementById('custName').placeholder = t.custName;
+        document.getElementById('custAddress').placeholder = t.custAddress;
+        document.getElementById('waSend1').textContent = t.waSend1;
+        document.getElementById('waSend2').textContent = t.waSend2;
+
+        renderCatalog();
+        renderCartDrawer();
+    }
+
+    function setFilter(type, btn) {
+        currentFilter = type;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCatalog();
+    }
+
+    function changeQty(id, delta) {
+        const next = (cart[id] || 0) + delta;
+        if (next <= 0) {
+            delete cart[id];
+        } else {
+            cart[id] = next;
+        }
+        updateCartUI();
+        renderCatalog();
+        renderCartDrawer();
+    }
+
+    function updateCartUI() {
+        const total = Object.values(cart).reduce((sum, n) => sum + n, 0);
+        const bar = document.getElementById('floatingCart');
+        document.getElementById('cartTotalCount').textContent = total;
+        bar.style.display = total > 0 ? 'flex' : 'none';
+    }
+
+    function renderCatalog() {
+        const t = i18n[currentLang];
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        const container = document.getElementById('catalog');
+
+        const filtered = items.filter(item => {
+            if (currentFilter !== 'all' && item.fabricType !== currentFilter) return false;
+            if (!q) return true;
+            return (
+                String(item.id).includes(q) ||
+                item.titleCkb.toLowerCase().includes(q) ||
+                item.titleAr.toLowerCase().includes(q)
+            );
+        });
+
+        if (!filtered.length) {
+            container.innerHTML = `<p style="text-align:center;grid-column:1/-1;color:#646b68;padding:30px 0;">${t.noResult}</p>`;
+            return;
+        }
+
+        container.innerHTML = filtered.map(item => {
+            const title = currentLang === 'ckb' ? item.titleCkb : item.titleAr;
+            const fabricBadgeText = item.fabricType === 'chinese' ? t.chineseLabel : t.turkishLabel;
+            const fabricBadgeClass = item.fabricType === 'chinese' ? 'fabric-chinese' : 'fabric-turkish';
+            const qty = cart[item.id] || 0;
+
+            return `
+                <article class="card">
+                    <div class="card-top">
+                        <span class="model-num">${t.modelPrefix} ${item.id}</span>
+                        <span class="fabric-tag ${fabricBadgeClass}">${fabricBadgeText}</span>
+                    </div>
+                    <div class="images ${item.fabric ? '' : 'single'}">
+                        <div class="img-box">
+                            <img src="${encodeURI(item.carrycot)}" alt="${title}" onclick="openModal(this.src)" loading="lazy">
+                            <span class="badge">${t.carrycotBadge}</span>
+                            <span class="watermark">korpastore</span>
+                        </div>
+                        ${item.fabric ? `
+                        <div class="img-box">
+                            <img src="${encodeURI(item.fabric)}" alt="${title}" onclick="openModal(this.src)" loading="lazy">
+                            <span class="badge">${t.fabricBadge}</span>
+                            <span class="watermark">korpastore</span>
+                        </div>` : ''}
+                    </div>
+                    <div class="card-body">
+                        <div class="title">${title}</div>
+                        <div class="cart-action">
+                            ${qty === 0 ? `
+                                <button class="add-btn" onclick="changeQty(${item.id}, 1)">${t.addToCart}</button>
+                            ` : `
+                                <div class="qty-box">
+                                    <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                                    <span class="qty-val">${qty}</span>
+                                    <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    function openCart() {
+        renderCartDrawer();
+        document.getElementById('cartDrawer').style.display = 'flex';
+    }
+
+    function closeCart() {
+        document.getElementById('cartDrawer').style.display = 'none';
+    }
+
+    function renderCartDrawer() {
+        const t = i18n[currentLang];
+        const listEl = document.getElementById('cartItemsList');
+        const entries = Object.entries(cart);
+
+        if (!entries.length) {
+            listEl.innerHTML = `<p style="text-align:center;color:#646b68;padding:20px 0;">${t.emptyCart}</p>`;
+            return;
+        }
+
+        listEl.innerHTML = entries.map(([id, qty]) => {
+            const item = items.find(x => x.id === Number(id));
+            const title = currentLang === 'ckb' ? item.titleCkb : item.titleAr;
+            const fLabel = item.fabricType === 'chinese' ? t.chineseLabel : t.turkishLabel;
+            return `
+                <div class="cart-item">
+                    <img src="${encodeURI(item.carrycot)}" alt="">
+                    <div class="cart-item-info">
+                        <strong>${t.modelPrefix} ${item.id} (${fLabel})</strong>
+                        <span>${title}</span>
+                    </div>
+                    <div class="qty-box" style="width:110px;">
+                        <button class="qty-btn" style="width:28px;height:28px;" onclick="changeQty(${item.id}, 1)">+</button>
+                        <span class="qty-val">${qty}</span>
+                        <button class="qty-btn" style="width:28px;height:28px;" onclick="changeQty(${item.id}, -1)">−</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function sendWhatsApp(phone) {
+        const entries = Object.entries(cart);
+        if (!entries.length) {
+            alert(i18n[currentLang].emptyCart);
+            return;
+        }
+        const name = document.getElementById('custName').value.trim();
+        const address = document.getElementById('custAddress').value.trim();
+
+        let lines = [];
+        lines.push('🧾 *وەسڵی داواکاری - KORPA FACTORY*');
+        lines.push('────────────────────');
+        if (name) lines.push(`👤 ناو: ${name}`);
+        if (address) lines.push(`📍 ناونیشان: ${address}`);
+        lines.push('');
+
+        let totalPieces = 0;
+        entries.forEach(([id, qty], idx) => {
+            const item = items.find(x => x.id === Number(id));
+            const fType = item.fabricType === 'chinese' ? 'قوماشی صینی' : 'قوماشی تورکی';
+            totalPieces += qty;
+            lines.push(`${idx + 1}. مۆدێلی ژمارە *${item.id}* — ${item.titleCkb}`);
+            lines.push(`   • جۆری قوماش: ${fType}`);
+            lines.push(`   • ژمارەی دانە: *${qty}*`);
+        });
+
+        lines.push('────────────────────');
+        lines.push(`📦 کۆی گشتی ژمارەی کاریکۆتەکان: *${totalPieces}* دانە`);
+
+        const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.open(url, '_blank');
+    }
+
+    function openModal(src) {
+        document.getElementById('modalImg').src = src;
+        document.getElementById('imgModal').style.display = 'flex';
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderCatalog);
+    renderCatalog();
+</script>
+
+</body>
+</html>
